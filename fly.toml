@@ -1,0 +1,37 @@
+# Deploy with: fly deploy --app <app-name> --ha=false
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+  [build.args]
+    NEXT_PUBLIC_CLOUD_URL = "https://9router.com"
+
+[env]
+  DATA_DIR = "/app/data"
+  PORT = "20128"
+  HOSTNAME = "0.0.0.0"
+  NODE_ENV = "production"
+  AUTH_COOKIE_SECURE = "true"
+  ENABLE_REQUEST_LOGS = "false"
+  OBSERVABILITY_ENABLED = "false"
+  BASE_URL = "http://localhost:20128"
+  NEXT_PUBLIC_BASE_URL = "https://9router-farasjibran.fly.dev"
+  CLOUD_URL = "https://9router.com"
+  NEXT_PUBLIC_CLOUD_URL = "https://9router.com"
+
+[mounts]
+  source = "router_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 20128
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"

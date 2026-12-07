@@ -16,6 +16,7 @@ RUN if [ "$ALPINE_MIRROR" != "dl-cdn.alpinelinux.org" ]; then \
 
 FROM base AS builder
 ARG NPM_REGISTRY
+ARG NEXT_PUBLIC_CLOUD_URL
 
 RUN apk add --no-cache python3 make g++ linux-headers
 
