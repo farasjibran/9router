@@ -104,3 +104,6 @@ graphify-out/*
 start-dev-silent.cjs
 debug.log
 .scratch/
+
+# Pi agent local session config
+.pi/
