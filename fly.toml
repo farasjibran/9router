@@ -12,6 +12,7 @@ primary_region = "iad"
   PORT = "20128"
   HOSTNAME = "0.0.0.0"
   NODE_ENV = "production"
+  NODE_OPTIONS = "--max-old-space-size=320"
   AUTH_COOKIE_SECURE = "true"
   ENABLE_REQUEST_LOGS = "false"
   OBSERVABILITY_ENABLED = "false"
@@ -19,6 +20,8 @@ primary_region = "iad"
   NEXT_PUBLIC_BASE_URL = "https://9router-farasjibran.fly.dev"
   CLOUD_URL = "https://9router.com"
   NEXT_PUBLIC_CLOUD_URL = "https://9router.com"
+
+swap_size_mb = 512
 
 [mounts]
   source = "router_data"
@@ -34,4 +37,4 @@ primary_region = "iad"
 [[vm]]
   cpu_kind = "shared"
   cpus = 1
-  memory = "256mb"
+  memory = "512mb"

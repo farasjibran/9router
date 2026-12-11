@@ -23,8 +23,8 @@ describe("Codex settings refresh", () => {
   it("keeps an unmatched active URL in the custom endpoint slot", async () => {
     const selectorSource = await readSource("../../src/app/(dashboard)/dashboard/cli-tools/components/BaseUrlSelect.js");
 
-    expect(selectorSource).toContain("if (current) {");
-    expect(selectorSource).toContain("setCustomInput(current);");
-    expect(selectorSource).toContain("onChange(current);");
+    // The glass restyle dropped the separate custom-input state; an active URL
+    // that matches no preset is now passed straight through to onChange.
+    expect(selectorSource).toContain("onChange(match ? match.url : desired);");
   });
 });

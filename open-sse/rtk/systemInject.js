@@ -235,7 +235,10 @@ function injectClaudeSystem(body, prompt) {
       // array in order, so an instruction spliced ahead of a long client prompt
       // is outweighed by whatever that prompt says afterwards — that is how the
       // China Filter rule got ignored on claude-format targets (MiniMax Code).
-      // Appending also keeps the cached prefix byte-stable across retries.
+      // Appending also keeps the cached prefix byte-stable across retries, and
+      // leaves a leading Claude Code identity block at system[0] — OAuth-backed
+      // Anthropic nodes reject Opus/Sonnet unless the identity line stays first
+      // (upstream #5756).
       try { sys.push({ type: CLAUDE_BLOCK.TEXT, text: prompt }); } catch (_) {}
       return;
     }
